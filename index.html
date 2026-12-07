@@ -1,621 +1,130 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Jiancai Hou – Robotics & Embedded Systems Portfolio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    :root {
-      --bg: #020617;
-      --bg2: #0b1120;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --card: #020617;
-      --border: #1f2937;
-      --radius-xl: 20px;
-      --shadow-soft: 0 18px 60px rgba(15, 23, 42, 0.9);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .page {
-      min-height: 100vh;
-      padding: 32px 16px 64px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .container { width: 100%; max-width: 1080px; }
-
-    header { margin-bottom: 32px; }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .badge {
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      color: var(--muted);
-    }
-
-    .title {
-      font-size: clamp(28px, 4vw, 36px);
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      margin: 0 0 10px;
-    }
-
-    .subtitle {
-      font-size: 15px;
-      color: var(--muted);
-      max-width: 760px;
-      line-height: 1.6;
-    }
-
-    .subtitle strong { color: var(--text); font-weight: 600; }
-
-    .links-row {
-      margin-top: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.5);
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--text);
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.18s ease-out;
-    }
-
-    .btn span.icon { font-size: 16px; }
-
-    .btn.primary {
-      border-color: var(--accent);
-      background: radial-gradient(circle at top left, var(--accent-soft), #020617);
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.8);
-    }
-
-    main {
-      display: grid;
-      grid-template-columns: minmax(0, 2.2fr);
-      gap: 24px;
-    }
-
-    .section-title {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--muted);
-      margin: 28px 0 10px;
-    }
-
-    .card {
-      background: linear-gradient(145deg, #020617, #020617, #020617);
-      border-radius: var(--radius-xl);
-      border: 1px solid rgba(31, 41, 55, 0.9);
-      box-shadow: var(--shadow-soft);
-      padding: 18px 18px 20px;
-      margin-bottom: 24px;
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .card-title {
-      font-size: 18px;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .card-tagline { font-size: 13px; color: var(--muted); }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .pill {
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--muted);
-      border: 1px solid rgba(55, 65, 81, 0.8);
-      white-space: nowrap;
-    }
-
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      margin-top: 12px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-    }
-
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: 0;
-    }
-
-    .card-body {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 12px;
-      line-height: 1.7;
-    }
-
-    .card-body ul { padding-left: 20px; margin: 8px 0 0; }
-    .card-body li + li { margin-top: 4px; }
-
-    .small-card {
-      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.06), #020617);
-      border-radius: 18px;
-      border: 1px solid rgba(31, 41, 55, 0.9);
-      padding: 14px 14px 16px;
-    }
-
-    .small-card h3 { font-size: 15px; margin: 0 0 4px; font-weight: 600; }
-    .small-card p { font-size: 13px; margin: 0; color: var(--muted); line-height: 1.6; }
-    .small-card p + p { margin-top: 10px; }
-
-    .small-card .meta {
-      margin-top: 6px;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: rgba(148, 163, 184, 0.9);
-    }
-
-    footer {
-      margin-top: 32px;
-      font-size: 12px;
-      color: var(--muted);
-      border-top: 1px solid rgba(31, 41, 55, 0.9);
-      padding-top: 16px;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    @media (min-width: 960px) {
-      .page { padding-top: 40px; }
-      main { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr); }
-    }
-
-    @media (max-width: 640px) {
-      header { margin-bottom: 24px; }
-      .card { padding: 16px 14px 18px; border-radius: 16px; }
-      .video-wrapper { border-radius: 14px; }
-    }
-  </style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Jiancai Hou — Machine Learning, Robotics &amp; Software Portfolio</title>
+	<meta name="description" content="Jiancai Hou: reinforcement learning for robots, real-time C++/Qt software, IoT and a hospital digital twin, and an independent game in Unity.">
+	<link rel="stylesheet" href="styles.css?v=20261209cs">
+	<link rel="icon" href="data:,">
 </head>
-
 <body>
-  <div class="page">
-    <div class="container">
-      <header>
-        <div class="badge-row">
-          <span class="badge">Robotics & Embedded Systems</span>
-          <span class="badge">C++ / Qt · ROS2 · RL</span>
-          <span class="badge">Kuopio · Finland</span>
-        </div>
+<div class="bg"></div>
 
-        <h1 class="title">Jiancai Hou — Project Portfolio</h1>
+<header class="header">
+	<nav class="wrap">
+		<a href="index.html" class="logo">Jiancai <b>Hou</b></a>
+		<div class="nav-links" id="nav-links">
+			<a href="index.html" aria-current="page">Home</a>
+			<a href="index.html#background">Background</a>
+			<a href="ml.html">Machine Learning</a>
+			<a href="other.html">Robotics &amp; Systems</a>
+			<a href="nomenveil.html">Game: Nomenveil</a>
+			<a href="nomenveil.html#credits">Credits &amp; AI use</a>
+			<a href="index.html#contact">Contact</a>
+		</div>
+		<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+	</nav>
+</header>
 
-        <p class="subtitle">
-          Before coming to Finland, I worked in Xi’an as a <strong>C++/Qt engineer</strong> on large-scale real-time systems
-          (intelligent security, satellite signal applications, radar–vehicle traffic monitoring).
-          In Finland, I shifted toward <strong>robotics & embedded systems</strong>: care robots, hospital digital twins,
-          IoT sensors, and reinforcement learning for quadruped and small walking robots.
-        </p>
+<main id="top">
+	<!-- OVERVIEW -->
+	<section class="slide section overview" id="overview" data-slide="Overview">
+		<div class="wrap">
+			<div class="bento">
+				<div class="panel p-name" data-reveal>
+					<div><span class="status"><span class="dot"></span>KUOPIO · FINLAND · SOFTWARE &amp; MACHINE LEARNING</span></div>
+					<div class="hero-id">
+						<img class="hero-photo" src="assets/portrait.jpg" alt="Portrait of Jiancai Hou">
+						<div>
+						<h1 class="hero-name">Jiancai<br><em>Hou</em></h1>
+						<p class="hero-sub">I worked for five years as a C++/Qt engineer on real-time systems: security monitoring, satellite signals, and radar and traffic data. In Finland I moved into robotics and machine learning, training reinforcement learning agents for a quadruped robot and an excavator. Today I also build my own game in Unity, where the same skills meet.</p>
+						</div>
+					</div>
+				</div>
+				<a class="panel p-art p-game" href="ml.html" data-reveal>
+					<img src="https://img.youtube.com/vi/xSrvbs7zsU8/maxresdefault.jpg" style="object-position:28% center" alt="Excavator reinforcement learning: many parallel training environments in Isaac Sim">
+					<span class="cap">01 · MACHINE LEARNING · RL FOR ROBOTS →</span>
+				</a>
+				<div class="panel p-stat" data-reveal><span class="big">5<small>+ yrs</small></span><span class="stat-label">C++ / Qt real-time software</span></div>
+				<div class="panel p-stat" data-reveal><span class="big">4.46<small> / 5</small></span><span class="stat-label">BEng (IoT) final grade, Savonia</span></div>
+				<div class="panel p-stat" data-reveal><span class="big">ICECC<small>’26</small></span><span class="stat-label">RL paper, accepted &amp; presented</span></div>
+				<a class="panel tile" href="ml.html" data-reveal>
+					<span class="tile-img" style="background-image:url('https://img.youtube.com/vi/KqNnR1GZ-HE/maxresdefault.jpg')"></span>
+					<span class="tile-body"><span class="eyebrow">01 · Machine learning</span><b>RL for robots</b><span>Unitree Go2 (ICECC 2026), excavator MPC vs RL, Open Duck Mini. →</span></span>
+				</a>
+				<a class="panel tile" href="other.html" data-reveal>
+					<span class="tile-img" style="background-image:url('assets/research/digital_twin.jpg')"></span>
+					<span class="tile-body"><span class="eyebrow">02 · Systems &amp; data</span><b>Twin, radar, tools</b><span>Hospital digital twin, radar traffic UI, a content tool. →</span></span>
+				</a>
+				<a class="panel tile" href="other.html#robotics-iot" data-reveal>
+					<span class="tile-img" style="background-image:url('https://img.youtube.com/vi/yrW31CblupQ/maxresdefault.jpg')"></span>
+					<span class="tile-body"><span class="eyebrow">03 · Robotics &amp; IoT</span><b>Sensors to robots</b><span>Care robot with SLAM, IoT monitor, GPS/LiDAR fusion robot. →</span></span>
+				</a>
+				<a class="panel tile" href="nomenveil.html" data-reveal>
+					<span class="tile-img" style="background-image:url('assets/nomenveil/key_art_clean.jpg')"></span>
+					<span class="tile-body"><span class="eyebrow">04 · Game</span><b>Nomenveil</b><span>My independent game in Unity. Steam page live. →</span></span>
+				</a>
+			</div>
+		</div>
+	</section>
 
-        <div class="links-row">
-          <a class="btn primary" href="https://github.com/yitingHH-bit" target="_blank" rel="noreferrer">
-            <span class="icon">🐙</span>
-            <span>GitHub Profile</span>
-          </a>
-          <a class="btn" href="https://www.linkedin.com/in/jiancai-h-0b8bbb258" target="_blank" rel="noreferrer">
-            <span class="icon">💼</span>
-            <span>LinkedIn</span>
-          </a>
-          <a class="btn" href="https://yitinghh-bit.github.io/portfolio/" target="_blank" rel="noreferrer">
-            <span class="icon">🎮</span>
-            <span>Game Portfolio</span>
-          </a>
-        </div>
-      </header>
+	<!-- CONTACT -->
+	<!-- BACKGROUND -->
+	<section class="slide section" id="background" data-slide="Background">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">Background</span>
+					<h2 class="section-title">From real-time software to machine learning</h2>
+				</div>
+			</div>
+			<ul class="timeline" data-reveal>
+				<li><span class="when">2026 – now</span><span class="what"><b>Independent game developer</b><span>Nomenveil (Unity, C#, Blender).</span></span></li>
+				<li><span class="when">2023 – 2026</span><span class="what"><b>BEng, Information &amp; Communication Technology (IoT), Savonia UAS</b><span>Final grade 4.46 / 5. Thesis on MPC and RL excavator control. Plus 10 ECTS statistics and R at the University of Helsinki Open University (5 / 5).</span></span></li>
+				<li><span class="when">2024 – 2025</span><span class="what"><b>Robotics and IoT internships in Finland</b><span>Hospital digital twin (Savonia), care-robot navigation with ROS 2, SLAM and YOLOv8 (Thinking Lifeline), RL navigation for Unitree Go2 (University of Turku).</span></span></li>
+				<li><span class="when">2017 – 2022</span><span class="what"><b>C++ / Qt software engineer, Xi’an</b><span>Security video analytics (ChinaSoft International), satellite-signal applications (Rayco), traffic and radar monitoring with a graphical vehicle-simulation scene for device calibration (Hengsheng Anxin). <a href="https://www.youtube.com/watch?v=B7Z8EBj9Y_Q" target="_blank" rel="noopener" style="color:var(--accent)">Demo ↗</a></span></span></li>
+				<li><span class="when">2012 – 2016</span><span class="what"><b>Brand planning supervisor, Shanghai</b><span>Led campaign and brand teams. This is where I learned to pitch an idea and tell a story to an audience.</span></span></li>
+			</ul>
+			<div class="two" style="margin-top:28px" data-reveal>
+				<div class="card">
+					<h4>Certificates &amp; activities</h4>
+					<ul class="ticks small">
+						<li>ICECC 2026 conference presentation: RL for obstacle-avoiding navigation on the Unitree Go2</li>
+						<li>Erasmus+ Blended Short-Term Mobility, FH Joanneum (Austria), 3 ECTS</li>
+						<li>Docker Foundations · Microsoft Azure AI Essentials · Project Management Foundation</li>
+						<li>Nokia · Elisa · Microsoft Kuopio Student Network Challenge 2024</li>
+					</ul>
+				</div>
+				<div class="card">
+					<h4>Tools</h4>
+					<p class="small muted">AI / simulation: Isaac Lab, Isaac Sim, Gazebo, MuJoCo, ROS 2, RL (TD3, PPO), CasADi, ONNX<br>Software: C++, Qt, Python, Docker, Linux, SQL, Azure<br>IoT: ESP8266 / ESP32, MQTT, Raspberry Pi, NVIDIA Jetson<br>Games: Unity (C#), Blender</p>
+				</div>
+			</div>
+		</div>
+	</section>
 
-      <main>
-        <!-- LEFT -->
-        <section>
-          <div class="section-title">Robotics & Course Projects</div>
+	<section class="slide section contact" id="contact" data-slide="Contact">
+		<div class="wrap" data-reveal>
+			<span class="eyebrow">Contact</span>
+			<h2>Let’s <em>talk.</em></h2>
+			<div class="btn-row">
+				<a class="btn primary" href="mailto:kaolalaotongxue@gmail.com">kaolalaotongxue@gmail.com</a>
+				<a class="btn" href="https://www.linkedin.com/in/j-h-0b8bbb258/" target="_blank" rel="noopener">LinkedIn ↗</a>
+				<a class="btn" href="https://github.com/yitingHH-bit" target="_blank" rel="noopener">GitHub ↗</a>
+				<a class="btn" href="https://store.steampowered.com/app/5768560/" target="_blank" rel="noopener">Steam ↗</a>
+			</div>
+		</div>
+	</section>
+</main>
 
-          <!-- Go2 RL / paper project -->
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Unitree Go2 — Reinforcement Learning Navigation</h2>
-                <div class="card-tagline">
-                  Dual-pipeline RL (Gazebo TD3 + Isaac Lab PPO) for obstacle-avoiding navigation · paper presented at ICECC 2026
-                </div>
-                <div class="pill-row">
-  <span class="pill">Oral presentation · ICECC 2026</span>
-  <span class="pill">Springer LNEE Proceedings</span>
-  <span class="pill">EI Compendex & Scopus indexed</span>
-  <span class="pill">Unitree Go2</span>
-  <span class="pill">RL Navigation</span>
-  <span class="pill">Deployment & Edge Offloading</span>
-</div>
-              </div>
-            </div>
+<footer class="footer">
+	<div class="wrap"><span>© 2026 Jiancai Hou</span><span>Kuopio, Finland</span></div>
+</footer>
 
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/KqNnR1GZ-HE"
-                title="Reinforcement learning navigation for Unitree Go2"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-            </div>
-
-            <div class="card-body">
-              <ul>
-                <li>Built a dual-pipeline RL framework for Go2: <strong>CNN-based TD3 in Gazebo</strong> and <strong>hierarchical PPO in Isaac Lab</strong>.</li>
-                <li>Focused on <strong>obstacle-avoiding navigation</strong> with LiDAR down-sampling, reward shaping, and curriculum design.</li>
-                <li>Evaluated deployment options: on-robot inference, Ethernet tethering, and <strong>5G edge offloading</strong>.</li>
-                <li>The paper was accepted and presented at <strong>ICECC 2026</strong> (Springer LNEE proceedings).</li>
-              </ul>
-            </div>
-          </article>
-
-      
-          <!-- Excavator thesis -->
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Simulation-Based Development for a Nonlinear Excavator System</h2>
-                <div class="card-tagline">
-                  Thesis Project · simulation-first workflow for model-based and learning-based control
-                </div>
-                <div class="pill-row">
-                  <span class="pill">Thesis expected May 2026</span>
-                  <span class="pill">Nonlinear System</span>
-                  <span class="pill">CasADi</span>
-                  <span class="pill">RL Simulator</span>
-                  <span class="pill">MPC Simulator</span>
-                </div>
-              </div>
-            </div>
-
-              <div class="card-body">
-              <ul>
-                <li>Built a simulation-first development workflow for a nonlinear excavator to support model-based controllers and learning-based controllers.</li>
-                <li>Formulated MPC using CasADi and nonlinear optimization; developed a motion trajectory task for evaluation.</li>
-                <li>Built an RL control pipeline in <strong>Isaac Lab / Isaac Sim</strong> for pose tracking and log lifting, and compared the trained policies with MPC.</li>
-              </ul>
-            
-              <!-- Demo video https://youtu.be/xSrvbs7zsU8  https://youtu.be/UgZwxS_DpsU  -->
-              <div class="video-wrapper">
-                <iframe
-                  src="https://www.youtube.com/embed/xSrvbs7zsU8" 
-                  title=" demo-1 Pose tracking and Log lifting using Isaac Lab/Isaac Sim"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-                ></iframe>
-              </div>
-                <div class="video-wrapper">
-                <iframe
-                  src="https://www.youtube.com/embed/UgZwxS_DpsU" 
-                  title="Excavator thesis demo-2 Pose tracking using CasADi "
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-                ></iframe>
-              </div>
-            </div>
-
-          </article>
-    <!-- Duck robot RL -->
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Open Duck Mini — RL Gait Runtime (Course Project)</h2>
-                <div class="card-tagline">
-                  Raspberry Pi Zero 2 W · 14 motors · MuJoCo training & ONNX deployment
-                </div>
-                <div class="pill-row">
-                  <span class="pill">Walking Robot</span>
-                  <span class="pill">Reinforcement Learning</span>
-                  <span class="pill">ONNX Runtime</span>
-                  <span class="pill">Python</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/HA8A6kagsS8"
-                title="Open Duck Mini runtime"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-            </div>
-            <div class="card-body">
-              <ul>
-                <li>A replication of the Open Duck Mini walking robot: 14 motors and IMU sensors, driven by a PPO reinforcement learning policy.</li>
-                <li>Team of three: I led the project and handled software and hardware, including sensor calibration and processing.</li>
-                <li>Built a small open-source walking robot runtime using a <strong>Raspberry Pi Zero 2 W</strong> and 14 motors.</li>
-                <li>Separated runtime into policy execution, state estimation, and low-level motor control for easier iteration.</li>
-                <li>
-                  Open-source repo:
-                  <a class="btn" style="display:inline-flex; padding:4px 10px; font-size:12px;"
-                     href="https://github.com/yitingHH-bit/Open_Duck_Mini_Runtime/tree/main" target="_blank" rel="noreferrer">
-                    Open Duck Mini Runtime
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Internships -->
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Internships in Finland — Digital Twin, Care Robot & Go2 Research</h2>
-                <div class="card-tagline">Savonia UAS · Thinking Lifeline · University of Turku</div>
-                <div class="pill-row">
-                  <span class="pill">ESP8266 / ESP32</span>
-                  <span class="pill">Azure · Unity3D</span>
-                  <span class="pill">Intel RealSense</span>
-                  <span class="pill">RPlidar A1</span>
-                  <span class="pill">ORB-SLAM3 / RTAB-Map</span>
-                  <span class="pill">ROS2 Navigation2</span>
-                  <span class="pill">YOLOv8</span>
-                  <span class="pill">Unitree Go2</span>
-                  <span class="pill">RL Navigation</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/Dc7NZb7aukk"
-                title="Hospital digital twin & care robot / navigation work"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-            </div>
-
-            <div class="card-body">
-              <ul>
-                <li><strong>Embedded/IoT Engineer Intern @ Savonia UAS (Jan–May 2024)</strong> — contributed to a hospital digital twin project by developing a small simulator and integrating ESP8266/ESP32 sensors, Azure cloud services, and Unity3D visualization for patient flow and equipment status.</li>
-                <li><strong>Embedded Software Engineer Intern @ Thinking Lifeline (May–Sep 2024)</strong> — developed a care robot (iRobot-based) with RealSense + RPlidar; integrated ORB-SLAM3/RTAB-Map with ROS2 Navigation2; implemented YOLOv8-based human distance detection and experimented with sound-based navigation.</li>
-                <li><strong>Robotics Developer Intern @ University of Turku (May–Aug 2025)</strong> — trained a dual RL navigation pipeline for Unitree Go2, focusing on perception-driven obstacle-avoiding navigation; the paper was presented at ICECC 2026.</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- IoT room monitoring -->
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">IoT Room Air Temperature & Humidity Monitor</h2>
-                <div class="card-tagline">ESP8266 sensors · Cloud DB · Docker · React dashboard</div>
-                <div class="pill-row">
-                  <span class="pill">IoT</span>
-                  <span class="pill">ESP8266</span>
-                  <span class="pill">Docker</span>
-                  <span class="pill">React</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/zslK1JheXxE"
-                title="IoT-based room temperature & humidity monitoring system"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-            </div>
-
-            <div class="card-body">
-              <ul>
-                <li>Designed an end-to-end IoT system with <strong>ESP8266 + environmental sensors</strong> sending data to a cloud database.</li>
-                <li>Containerised backend services with <strong>Docker</strong> and visualised data in a <strong>React-based dashboard</strong>.</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- GPS/LiDAR/Odometry fusion -->
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Custom Mobile Robot with GPS, LiDAR & Odometry Fusion</h2>
-                <div class="card-tagline">Course project — sensor fusion for outdoor navigation</div>
-                <div class="pill-row">
-                  <span class="pill">GPS</span>
-                  <span class="pill">LiDAR</span>
-                  <span class="pill">Odometry</span>
-                  <span class="pill">Sensor Fusion</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/yrW31CblupQ"
-                title="Custom robot project with GPS, LiDAR and odometry"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-            </div>
-
-            <div class="card-body">
-              <ul>
-                <li>Built a practical robot that fuses <strong>odometry, LiDAR and GPS</strong> data for outdoor navigation.</li>
-                <li>Implemented data fusion and tested localisation during outdoor motion experiments.</li>
-              </ul>
-            </div>
-          </article>
-        </section>
-
-        <!-- RIGHT -->
-        <section>
-          <div class="section-title">Experience</div>
-
-          <div class="small-card">
-            <h3>C++ / Qt Engineer — Xi’an, China</h3>
-            <div class="meta">2017 – 2022 · Intelligent Security · Satellite Signals · Radar & Traffic</div>
-
-            <p><strong>ChinaSoft International (Mar 2017 – Sep 2019)</strong> — Large-scale C++/Qt desktop application for intelligent security monitoring (face & vehicle analysis). Focus: vehicle analytics module, API/data integration, protocol analysis, and feature migration from legacy web to Qt client. Practiced structured engineering workflows: code reviews, task tracking, and cross-team delivery.</p>
-
-            <p><strong>Rayco Electronic Information Technology (Sep 2019 – Oct 2020)</strong> — Windows C++ applications for transmitting/receiving satellite signals generated by FPGA-based simulators; database storage and real-time visualization with high throughput requirements.</p>
-
-            <p><strong>Xi’an Hengsheng Anxin (Nov 2020 – Sep 2022)</strong> — Urban traffic monitoring system combining vehicle traffic flow data with radar data; edge deployment on NVIDIA Jetson; TCP data exchange protocol, stream processing, Qt visualization UI, and device calibration via graphical vehicle simulation scenes.</p>
-
-            <p class="meta">Demo video:</p>
-
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/B7Z8EBj9Y_Q"
-                title="Urban traffic & radar monitoring system"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-                loading="lazy"
-              ></iframe>
-            </div>
-
-            <p style="margin-top:10px;">
-              <a class="btn" style="padding:6px 12px; font-size:12px;" href="https://youtu.be/B7Z8EBj9Y_Q" target="_blank" rel="noreferrer">
-                ▶ Open on YouTube
-              </a>
-            </p>
-          </div>
-
-          <div class="section-title">Certifications</div>
-          <div class="small-card">
-            <h3>Professional Certificates</h3>
-            <div class="meta">Cloud · DevOps · Project Management</div>
-
-            <div style="margin-top:10px; display:grid; gap:10px;">
-              <figure style="margin:0;">
-                <img
-                  src="img/Docker.jpg"
-                  alt="Docker Foundations Professional Certificate"
-                  style="width:100%; border-radius:12px; border:1px solid rgba(148,163,184,0.6);"
-                />
-                <figcaption style="font-size:11px; margin-top:4px; color:var(--muted);">
-                  Docker Foundations Professional Certificate (LinkedIn Learning & Docker)
-                </figcaption>
-              </figure>
-
-              <figure style="margin:0;">
-                <img
-                  src="img/AI_Azure.jpg"
-                  alt="Microsoft Azure AI Essentials Professional Certificate"
-                  style="width:100%; border-radius:12px; border:1px solid rgba(148,163,184,0.6);"
-                />
-                <figcaption style="font-size:11px; margin-top:4px; color:var(--muted);">
-                  Microsoft Azure AI Essentials Professional Certificate (Microsoft & LinkedIn)
-                </figcaption>
-              </figure>
-
-              <figure style="margin:0;">
-                <img
-                  src="img/ProjectMgmt.jpg"
-                  alt="Foundation Certificate in Project Management"
-                  style="width:100%; border-radius:12px; border:1px solid rgba(148,163,184,0.6);"
-                />
-                <figcaption style="font-size:11px; margin-top:4px; color:var(--muted);">
-                  Foundation Certificate in Project Management (PRY · Finland)
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <div class="section-title">Activities</div>
-          <div class="small-card">
-            <h3>Nokia · Elisa · Microsoft Kuopio Student Network Challenge 2024</h3>
-            <div class="meta">Savonia University of Applied Sciences</div>
-            <p>
-              Participated in the Kuopio Student Network Challenge 2024 organised by Nokia, Elisa and Microsoft,
-              gaining experience in industry-oriented teamwork and presenting technical ideas.
-            </p>
-
-            <figure style="margin:10px 0 0;">
-              <img
-                src="img/Nokia_event.jpg"
-                alt="Nokia · Elisa · Microsoft Kuopio Student Network Challenge 2024"
-                style="width:100%; border-radius:12px; border:1px solid rgba(148,163,184,0.6);"
-              />
-              <figcaption style="font-size:11px; margin-top:4px; color:var(--muted);">
-                Nokia · Elisa · Microsoft Kuopio Student Network Challenge 2024 at Savonia UAS
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-      </main>
-
-      <footer>
-        <div>© <span id="year"></span> Jiancai Hou · Robotics & Embedded Systems</div>
-        
-      </footer>
-    </div>
-  </div>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer"><img alt=""></div>
+<script src="main.js?v=20261209cs"></script>
+<script src="interact.js?v=20261209cs"></script>
+<script src="slides.js?v=20261209cs"></script>
 </body>
 </html>

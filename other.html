@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Robotics &amp; Systems — Jiancai Hou</title>
+	<meta name="description" content="Hospital digital twin, radar traffic interface, care robot, IoT monitoring and a GPS/LiDAR robot.">
+	<link rel="stylesheet" href="styles.css?v=20261209cs">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+<div class="bg"></div>
+
+<header class="header">
+	<nav class="wrap">
+		<a href="index.html" class="logo">Jiancai <b>Hou</b></a>
+		<div class="nav-links" id="nav-links">
+			<a href="index.html">Home</a>
+			<a href="index.html#background">Background</a>
+			<a href="ml.html">Machine Learning</a>
+			<a href="other.html" aria-current="page">Robotics &amp; Systems</a>
+			<a href="nomenveil.html">Game: Nomenveil</a>
+			<a href="nomenveil.html#credits">Credits &amp; AI use</a>
+			<a href="index.html#contact">Contact</a>
+		</div>
+		<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+	</nav>
+</header>
+
+<main id="top">
+	<!-- 02 · SYSTEMS & DATA -->
+	<section class="slide section" id="other" data-slide="02 Systems & data">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">02 · Systems &amp; data</span>
+					<h2 class="section-title">Real-time data on screen</h2>
+				</div>
+			</div>
+			<div class="grid2 other2">
+				<article class="rcard" data-reveal>
+					<a class="thumb" href="https://youtu.be/Dc7NZb7aukk" target="_blank" rel="noopener" style="background-image:url('assets/research/digital_twin.jpg')"><span class="play"><span>▶</span></span></a>
+					<div class="body">
+						<span class="eyebrow">Savonia UAS · 2024 · Digital twin</span>
+						<h4>Hospital digital twin in Unity</h4>
+						<p>ESP8266 sensors send readings over MQTT to Azure and into a Unity3D scene. The patients and equipment in the scene are driven by data captured from real devices, not scripted values. I built the sensing, the cloud pipeline, the Unity dashboards and a small simulator for testing scenarios.</p>
+						<div class="bridge"><b>Toward VR:</b> a game scene whose state comes from the physical world is the core of mixed-reality interaction.</div>
+					</div>
+				</article>
+				<article class="rcard" data-reveal>
+					<button class="thumb" data-full="assets/research/radar_ui.webp" style="background-image:url('assets/research/radar_ui.webp')" aria-label="Enlarge radar traffic monitoring interface screenshot: camera view with detected vehicles, and a lane diagram showing a radar target's position"></button>
+					<div class="body">
+						<span class="eyebrow">Xi’an · 2020 – 2022 · C++ / Qt</span>
+						<h4>Radar traffic monitoring interface</h4>
+						<p>My earliest software work. An urban traffic system combined vehicle flow with radar data on an NVIDIA Jetson at the roadside. I was the lead programmer, working with a UI designer, a hardware engineer and a project manager. I programmed the interface: it turns the live radar stream into each target’s speed, angle and azimuth on screen, and lets the operator adjust and calibrate the real device from the UI, using graphical vehicle simulation scenes.</p>
+						<div class="links"><a href="https://youtu.be/B7Z8EBj9Y_Q" target="_blank" rel="noopener">Demo video ↗</a></div>
+					</div>
+				</article>
+				<article class="rcard" data-reveal>
+					<button class="thumb" data-full="assets/research/authoring_studio.jpg" style="background-image:url('assets/research/authoring_studio.jpg')" aria-label="Enlarge Content Authoring Studio screenshot"></button>
+					<div class="body">
+						<span class="eyebrow">Game tooling · Open source (MIT)</span>
+						<h4>Content Authoring Studio</h4>
+						<p>A standalone Godot application for writing game content without touching code: objects, books, characters, regions, story chains, events and rule files. It validates IDs and exports clean JSON. I pulled it out of my own game pipeline and released it as an empty, generic workspace.</p>
+						<div class="links"><a href="https://yiting-games.itch.io/godot-content-authoring-studio" target="_blank" rel="noopener">itch.io page ↗</a></div>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- 03 · ROBOTICS & IOT -->
+	<section class="slide section" id="robotics-iot" data-slide="03 Robotics & IoT">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">03 · Robotics &amp; IoT</span>
+					<h2 class="section-title">From sensors to moving robots</h2>
+				</div>
+			</div>
+			<div class="grid3">
+				<article class="rcard" data-reveal>
+					<div class="thumb thumb-empty"><span>ROS 2 · SLAM · YOLOv8</span></div>
+					<div class="body">
+						<span class="eyebrow">Thinking Lifeline · Internship · 2024</span>
+						<h4>Care robot navigation</h4>
+						<p>An iRobot-based care robot with an Intel RealSense camera and an RPlidar A1. I integrated ORB-SLAM3 and RTAB-Map with ROS 2 Navigation2, implemented YOLOv8-based human distance detection, and experimented with sound-based navigation.</p>
+					</div>
+				</article>
+				<article class="rcard" data-reveal>
+					<a class="thumb" href="https://youtu.be/zslK1JheXxE" target="_blank" rel="noopener" style="background-image:url('https://img.youtube.com/vi/zslK1JheXxE/hqdefault.jpg')"><span class="play"><span>▶</span></span></a>
+					<div class="body">
+						<span class="eyebrow">IoT · ESP8266 · Docker · React</span>
+						<h4>Room temperature &amp; humidity monitor</h4>
+						<p>An end-to-end IoT system: ESP8266 boards with environmental sensors send readings to a cloud database. The backend services run in Docker containers, and the data is shown in a React dashboard.</p>
+						<div class="links"><a href="https://youtu.be/zslK1JheXxE" target="_blank" rel="noopener">Video ↗</a></div>
+					</div>
+				</article>
+				<article class="rcard" data-reveal>
+					<a class="thumb" href="https://youtu.be/yrW31CblupQ" target="_blank" rel="noopener" style="background-image:url('https://img.youtube.com/vi/yrW31CblupQ/maxresdefault.jpg')"><span class="play"><span>▶</span></span></a>
+					<div class="body">
+						<span class="eyebrow">Course project · Robotics</span>
+						<h4>Mobile robot with GPS, LiDAR and odometry fusion</h4>
+						<p>A practical robot for outdoor navigation that fuses odometry, LiDAR and GPS data. I implemented the data fusion and tested localisation in outdoor motion experiments.</p>
+						<div class="links"><a href="https://youtu.be/yrW31CblupQ" target="_blank" rel="noopener">Video ↗</a></div>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="section next-page">
+		<div class="wrap"><a class="next-link" href="nomenveil.html"><span class="eyebrow">Next</span><span>04 · Game: Nomenveil →</span></a></div>
+	</section>
+</main>
+
+<footer class="footer">
+	<div class="wrap"><span>© 2026 Jiancai Hou</span><span>Kuopio, Finland</span></div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer"><img alt=""></div>
+<script src="main.js?v=20261209cs"></script>
+<script src="interact.js?v=20261209cs"></script>
+<script src="slides.js?v=20261209cs"></script>
+</body>
+</html>

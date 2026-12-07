@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Nomenveil: Where Truth Rots — Jiancai Hou</title>
+	<meta name="description" content="Nomenveil: a third-person horror game by Jiancai Hou. Trailer, world, and the design of the Gravity Room and the Small Shrine.">
+	<link rel="stylesheet" href="styles.css?v=20261209cs">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+<div class="bg"></div>
+
+<header class="header">
+	<nav class="wrap">
+		<a href="index.html" class="logo">Jiancai <b>Hou</b></a>
+		<div class="nav-links" id="nav-links">
+			<a href="index.html">Home</a>
+			<a href="index.html#background">Background</a>
+			<a href="ml.html">Machine Learning</a>
+			<a href="other.html">Robotics &amp; Systems</a>
+			<a href="nomenveil.html" aria-current="page">Game: Nomenveil</a>
+			<a href="nomenveil.html#credits">Credits &amp; AI use</a>
+			<a href="index.html#contact">Contact</a>
+		</div>
+		<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+	</nav>
+</header>
+
+<main id="top">
+	<!-- SLIDE · HERO: the main game -->
+	<section class="slide hero-game" data-slide="Cover">
+		<img class="hero-bg" src="assets/nomenveil/key_art_clean.jpg" alt="">
+		<div class="wrap hero-game-inner" data-reveal>
+			<span class="status"><span class="dot"></span>04 · GAME PROJECT · STEAM PAGE LIVE</span>
+			<h1 class="sr-only">Nomenveil: Where Truth Rots</h1>
+			<img class="hero-logo" src="assets/nomenveil/logo.webp" alt="Nomenveil: Where Truth Rots">
+			<p class="hero-sub">A dark, atmospheric survival exploration game with medieval elements. You wake in a cell. You have no name, only a number. Deep in the dungeons of a vast castle, explore, survive, and find what was taken from you. A story of power, fear, and the one thing they cannot take. Created and led by <b>Jiancai Hou</b>: design, levels and programming. Story developed together with <a href="https://lokeysouls.com/" target="_blank" rel="noopener">Lokey</a>; character and statue designs by commissioned artists.</p>
+			<div class="btn-row">
+				<a class="btn primary" href="#nomenveil">Trailer ↓</a>
+				<a class="btn" href="https://store.steampowered.com/app/5768560/" target="_blank" rel="noopener">Steam page ↗</a>
+			</div>
+		</div>
+	</section>
+
+
+	<!-- 04 · NOMENVEIL -->
+	<section class="slide section" id="nomenveil" data-slide="04 Nomenveil · Overview">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">04 · Game project</span>
+					<h2 class="section-title">Nomenveil: Where Truth Rots</h2>
+				</div>
+			</div>
+			<article class="project">
+				<div class="project-media" data-reveal>
+					<video src="assets/nomenveil/trailer.mp4" poster="assets/nomenveil/key_art.jpg" controls preload="none" playsinline></video>
+				</div>
+				<div data-reveal>
+					<span class="eyebrow">In development · Steam page live</span>
+					<div class="facts">
+						<span class="hl">Lead developer</span><span>Unity · C#</span><span>Blender</span><span>2026 – now</span>
+					</div>
+					<p>A third-person horror game set in a world of Gothic, Victorian and sci-fi wasteland ruins. The look is PS2-era pixel art in grey tones with red. The story is told in fragments, through places, objects and what the player finds, rather than through long text.</p>
+					<div class="role">My role: concept, story (developed together with <a href="https://lokeysouls.com/" target="_blank" rel="noopener">Lokey</a>, writer of the Souls lore site <i>Lokey Lore</i>), scene and level design in Blender, gameplay programming in Unity/C#, the trailer and the Steam store page. Character design by Anatoly Arkhipov; statue design (the Small Shrine lion, the Great Temple statue) by Subotai; the woman in the Gravity Room coffin designed by <a href="https://www.fab.com/sellers/DM-913" target="_blank" rel="noopener">DM-913</a> (see <a href="#credits">Credits</a>).</div>
+					<div class="btn-row">
+						<a class="btn primary" href="https://store.steampowered.com/app/5768560/" target="_blank" rel="noopener">Steam page ↗</a>
+						<a class="btn" href="#boss-mocap">Motion capture ↓</a>
+					</div>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section class="slide section tight" data-slide="04 Nomenveil · World">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">04 · Nomenveil · The world</span>
+					<h3 class="slide-title">Places carry the story</h3>
+				</div>
+			</div>
+			<div class="gallery" data-reveal>
+				<button data-full="assets/nomenveil/world/lighthouse.jpg?v=1"><img loading="lazy" src="assets/nomenveil/world/lighthouse.jpg?v=1" alt="Lighthouse"></button>
+				<button data-full="assets/nomenveil/world/heli_crash.jpg?v=1"><img loading="lazy" src="assets/nomenveil/world/heli_crash.jpg?v=1" alt="Helicopter crash site"></button>
+				<button data-full="assets/nomenveil/world/cliff_cemetery_close.jpg?v=1"><img loading="lazy" src="assets/nomenveil/world/cliff_cemetery_close.jpg?v=1" alt="Cliff cemetery"></button>
+				<button data-full="assets/nomenveil/world/ritual_statue_wide.jpg?v=1"><img loading="lazy" src="assets/nomenveil/world/ritual_statue_wide.jpg?v=1" alt="Ritual statue, Mother of Pain"></button>
+				<button data-full="assets/nomenveil/world/blood_font_close.jpg?v=1"><img loading="lazy" src="assets/nomenveil/world/blood_font_close.jpg?v=1" alt="Cemetery blood font"></button>
+				<button data-full="assets/nomenveil/world/boss_room.jpg?v=1"><img loading="lazy" src="assets/nomenveil/world/boss_room.jpg?v=1" alt="Boss room"></button>
+				<button data-full="assets/nomenveil/world/tram_viaduct.jpg?v=1"><img loading="lazy" src="assets/nomenveil/world/tram_viaduct.jpg?v=1" alt="Tram viaduct"></button>
+				<button data-full="assets/nomenveil/world/crucified_friend.jpg?v=1"><img loading="lazy" src="assets/nomenveil/world/crucified_friend.jpg?v=1" alt="Crucified friend in the bathroom"></button>
+			</div>
+		</div>
+	</section>
+
+	<section class="slide section tight" id="boss-mocap" data-slide="04 Nomenveil · Motion capture">
+		<div class="wrap">
+			<div class="board-head" data-reveal>
+				<div>
+					<span class="eyebrow">04 · Nomenveil · Role: Game Developer / Combat Designer</span>
+					<h3 class="slide-title">Motion Capture and Combat Animation</h3>
+				</div>
+				<div class="facts"><span class="hl">Motion capture</span><span class="hl">Combat animation</span><span>Blender</span><span>Unity</span></div>
+			</div>
+			<div class="board mocap" data-reveal>
+				<figure class="pnl pic"><video preload="none" src="assets/nomenveil/boss_mocap.mp4?v=2" poster="assets/nomenveil/boss_mocap_cover.jpg" muted data-auto loop playsinline controls aria-label="Side by side: me recording a move at home, the motion capture solve, and the retargeted boss animation"></video>
+					<figcaption><em>05</em><b>Boss: The Agony Believer</b> Me → mocap → boss.</figcaption></figure>
+				<figure class="pnl pic"><video preload="none" src="assets/nomenveil/boss_room.mp4?v=3" poster="assets/nomenveil/boss_room_cover.jpg?v=3" muted data-auto loop playsinline controls aria-label="In-game shot of the boss room: the hall, the player looking up at the 15-metre giant, the giant stepping closer and stomping, the player thrown off their feet"></video>
+					<figcaption><em>06</em><b>In game: the stomp</b> Unity footage. The 15 m giant against the 1.7 m player.</figcaption></figure>
+				<div class="pnl tall"><span class="tag">What I did</span>
+					<p>I used an open-source motion capture tool to record my own movements and convert them into character animations. I then processed the animations in Blender and integrated them into my game’s combat system in Unity.</p>
+					<p>My focus was on <b>designing combat movements</b>, <b>improving animation transitions</b>, and <b>balancing realistic movements with responsive gameplay</b>.</p>
+					<div class="tag-inline">The boss</div>
+					<p><b>The Agony Believer</b> is a believer whose mind has been seized by a mysterious force, leaving him in a state of frenzy.</p>
+					<div class="tag-inline">Problems I fixed</div>
+					<ul class="rule-list">
+						<li>The boss’s long robe lifted the whole body off the floor, so the ground check skips the robe.</li>
+						<li>His arms are longer than mine: when crawling, his hands touched first and the knees floated. The body is lowered and the hands pinned to the floor.</li>
+					</ul>
+				</div>
+				<div class="pnl span2"><span class="tag">Pipeline</span>
+					<div class="flow">
+						<div class="node"><em>01</em><b>Act it</b><span>I perform each move at home and record it on video.</span></div>
+						<div class="node"><em>02</em><b>Capture</b><span>The video becomes a skeleton animation.</span></div>
+						<div class="node"><em>03</em><b>Retarget</b><span>My Python scripts in Blender move it onto the boss rig: body, arms, fingers, feet on the ground.</span></div>
+						<div class="node"><em>04</em><b>Cut &amp; integrate</b><span>Split into game clips with clean loops, then into Unity’s combat system.</span></div>
+					</div>
+					<div class="tag-inline" style="margin-top:18px">Design idea: reason and friendship</div>
+					<p>This level started as a story about friendship. The boss once knew the player, and was even close to them. Then his mind was seized and he lost his reason. The fight is against someone you used to trust, now in a frenzy.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CREDITS -->
+	<section class="slide section" id="credits" data-slide="Credits & AI use">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">Credits &amp; AI use</span>
+					<h2 class="section-title">Who made what</h2>
+					<p class="lead">The projects, programming and game design shown here are my own. Below are the art, music and tools made by others or generated with AI.</p>
+				</div>
+			</div>
+			<div class="credits" data-reveal>
+				<div class="card">
+					<h4>Nomenveil</h4>
+					<p><b>Scenes and levels:</b> designed by me, from my own ideas.</p>
+					<p><b>Character design:</b> Anatoly Arkhipov.</p>
+					<p><b>Statue design:</b> Subotai — the lion statue in the Small Shrine and the statue in the Great Temple.</p>
+					<p><b>Coffin character:</b> <a href="https://www.fab.com/sellers/DM-913" target="_blank" rel="noopener">DM-913</a> — the woman sealed in the Gravity Room coffin.</p>
+					<p><b>Story:</b> developed together with <a href="https://lokeysouls.com/" target="_blank" rel="noopener">Lokey</a>, writer of the Souls lore site <i>Lokey Lore</i>.</p>
+					<p><b>Music:</b> CC0 (public domain) tracks.</p>
+				</div>
+				<div class="card">
+					<h4>This website</h4>
+					<p><b>Code:</b> written with the help of an AI assistant, then checked and edited by me.</p>
+					<p><b>Content:</b> the projects, design decisions and facts are mine. In-game screenshots are captured from the actual builds.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+	<section class="section next-page">
+		<div class="wrap"><a class="next-link" href="index.html"><span class="eyebrow">Next</span><span>Back to the overview →</span></a></div>
+	</section>
+</main>
+
+<footer class="footer">
+	<div class="wrap"><span>© 2026 Jiancai Hou</span><span>Kuopio, Finland</span></div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer"><img alt=""></div>
+<script src="main.js?v=20261209cs"></script>
+<script src="interact.js?v=20261209cs"></script>
+<script src="slides.js?v=20261209cs"></script>
+<script src="spiders.js?v=20261209cs"></script>
+<script src="reason.js?v=20261209cs"></script>
+</body>
+</html>

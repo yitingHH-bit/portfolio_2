@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Machine Learning — Jiancai Hou</title>
+	<meta name="description" content="Reinforcement learning for a Unitree Go2 and a hydraulic excavator, and next an RL-trained game enemy.">
+	<link rel="stylesheet" href="styles.css?v=20261209cs">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+<div class="bg"></div>
+
+<header class="header">
+	<nav class="wrap">
+		<a href="index.html" class="logo">Jiancai <b>Hou</b></a>
+		<div class="nav-links" id="nav-links">
+			<a href="index.html">Home</a>
+			<a href="index.html#background">Background</a>
+			<a href="ml.html" aria-current="page">Machine Learning</a>
+			<a href="other.html">Robotics &amp; Systems</a>
+			<a href="nomenveil.html">Game: Nomenveil</a>
+			<a href="nomenveil.html#credits">Credits &amp; AI use</a>
+			<a href="index.html#contact">Contact</a>
+		</div>
+		<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+	</nav>
+</header>
+
+<main id="top">
+	<!-- 01 · MACHINE LEARNING -->
+	<section class="slide section" id="ml" data-slide="01 Machine learning">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">01 · Machine learning</span>
+					<h2 class="section-title">Training agents, from robots to enemies</h2>
+					<p class="lead">Teaching an agent with reinforcement learning means designing a world, a goal and a reward, then watching what it actually learns. That is close to game design: you shape behaviour through rules and feedback, not instructions.</p>
+				</div>
+			</div>
+			<div class="grid3">
+				<article class="rcard" data-reveal>
+					<a class="thumb" href="https://youtube.com/shorts/KqNnR1GZ-HE" target="_blank" rel="noopener" style="background-image:url('https://img.youtube.com/vi/KqNnR1GZ-HE/hqdefault.jpg')"><span class="play"><span>▶</span></span></a>
+					<div class="body">
+						<span class="eyebrow">University of Turku · 2025</span>
+						<h4>Unitree Go2: RL obstacle-avoiding navigation</h4>
+						<p>A dual-pipeline reinforcement learning architecture: a CNN-based TD3 agent in Gazebo and a hierarchical PPO agent in Isaac Lab. I worked on LiDAR down-sampling, reward shaping and curriculum design. The paper was accepted and presented at ICECC 2026 (Springer LNEE proceedings).</p>
+						<div class="links"><a href="https://youtube.com/shorts/KqNnR1GZ-HE" target="_blank" rel="noopener">Real robot ↗</a><a href="https://youtu.be/RKxqKKmXrZY" target="_blank" rel="noopener">Training ↗</a></div>
+						<div class="bridge"><b>Game link:</b> curriculum design is level progression. Each stage teaches one skill before the next one combines it.</div>
+					</div>
+				</article>
+				<article class="rcard" data-reveal>
+					<a class="thumb" href="https://youtu.be/xSrvbs7zsU8" target="_blank" rel="noopener" style="background-image:url('https://img.youtube.com/vi/xSrvbs7zsU8/hqdefault.jpg')"><span class="play"><span>▶</span></span></a>
+					<div class="body">
+						<span class="eyebrow">Savonia UAS · Thesis · 2025–26</span>
+						<h4>Excavator control: MPC and reinforcement learning</h4>
+						<p>A simulation-first workflow for a nonlinear hydraulic excavator. A model predictive controller built with CasADi and IPOPT is compared with RL policies trained in Isaac Lab / Isaac Sim. I designed the observation and action spaces, the reward functions and the training tasks.</p>
+						<div class="links"><a href="https://youtu.be/xSrvbs7zsU8" target="_blank" rel="noopener">Video 1 ↗</a><a href="https://youtu.be/UgZwxS_DpsU" target="_blank" rel="noopener">Video 2 ↗</a></div>
+					</div>
+				</article>
+				<article class="rcard" data-reveal>
+					<a class="thumb" href="https://www.youtube.com/watch?v=HA8A6kagsS8" target="_blank" rel="noopener" style="background-image:url('https://img.youtube.com/vi/HA8A6kagsS8/hqdefault.jpg')"><span class="play"><span>▶</span></span></a>
+					<div class="body">
+						<span class="eyebrow">Course project · Robotics</span>
+						<h4>Open Duck Mini: RL walking robot runtime</h4>
+						<p>A replication of the Open Duck Mini walking robot: 14 motors and IMU sensors, run by a PPO policy trained in MuJoCo and deployed with ONNX on a Raspberry Pi Zero 2 W. Team of three: I led it and handled software and hardware, including sensor calibration; one teammate worked on hardware, one assisted.</p>
+						<div class="links"><a href="https://www.youtube.com/watch?v=HA8A6kagsS8" target="_blank" rel="noopener">Video ↗</a><a href="https://github.com/yitingHH-bit/Open_Duck_Mini_Runtime/tree/main" target="_blank" rel="noopener">GitHub ↗</a></div>
+					</div>
+				</article>
+				<!-- HIDDEN until ready (RL enemy card, re-add later):
+				<article class="rcard next" data-reveal>
+					<div class="thumb thumb-empty"><span>IN PROGRESS</span></div>
+					<div class="body">
+						<span class="eyebrow">Next · Bridge to games</span>
+						<h4>An enemy trained with reinforcement learning</h4>
+						<p>A small project that brings the same method into my own game: an enemy whose behaviour is learned, not hand-scripted. I design the arena, the observations and the reward, train the policy, and run it inside the game.</p>
+						<div class="bridge"><b>What will be shown:</b> the reward design, the training curve, and the enemy before and after training.</div>
+						<div class="todo">TO FILL: which enemy and which toolkit (reference examples chosen), and the result video when it is done.</div>
+					</div>
+				</article>
+				-->
+			</div>
+		</div>
+	</section>
+
+
+	<!-- Reward lab: interactive illustration of reward shaping (rewardlab.js); hidden in ?slides -->
+	<section class="slide section" id="reward-lab" data-slide="01 Machine learning · Reward lab">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">Try it · Reward shaping</span>
+					<h2 class="section-title">Change the reward, change the behaviour</h2>
+					<p class="lead">A small grid world in the spirit of the Go2 obstacle-avoiding task. Move the sliders: the robot takes the route that earns the most reward under your settings. A missing penalty, or a goal that pays too little, gives behaviour nobody wanted. That is the same problem as balancing a game rule.</p>
+				</div>
+			</div>
+			<div class="rl-lab" data-reveal>
+				<div class="rl-view"><canvas aria-label="Grid world: a robot travels from the start square to the goal ring around obstacles"></canvas>
+					<div class="rl-stats"></div>
+					<p class="rl-msg"></p>
+					<p class="rl-note">Illustration: the route is found by search over this reward, not by a trained policy.</p></div>
+				<div class="rl-side">
+					<div class="rl-presets"><button type="button" data-preset="nocrash">No collision penalty</button><button type="button" data-preset="balanced">Balanced</button><button type="button" data-preset="notworth">Goal not worth it</button></div>
+					<label>Goal reward <input type="range" name="goal" min="0" max="120" step="1"><output></output></label>
+					<label>Cost per step <input type="range" name="step" min="0.1" max="2" step="0.1"><output></output></label>
+					<label>Collision penalty <input type="range" name="crash" min="0" max="30" step="1"><output></output></label>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section next-page">
+		<div class="wrap"><a class="next-link" href="other.html"><span class="eyebrow">Next</span><span>02 · Systems &amp; data →</span></a></div>
+	</section>
+</main>
+
+<footer class="footer">
+	<div class="wrap"><span>© 2026 Jiancai Hou</span><span>Kuopio, Finland</span></div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer"><img alt=""></div>
+<script src="main.js?v=20261209cs"></script>
+<script src="interact.js?v=20261209cs"></script>
+<script src="slides.js?v=20261209cs"></script>
+<script src="rewardlab.js?v=20261209cs"></script>
+</body>
+</html>
